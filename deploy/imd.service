@@ -1,0 +1,29 @@
+[Unit]
+Description=invaders-must-die passive network sensor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=imd
+Group=imd
+ExecStart=/opt/invaders-must-die/.venv/bin/imd --config /etc/imd/config.toml run
+Restart=on-failure
+RestartSec=10
+# Config errors (exit 2) are not retryable; runtime failures (exit 1) are.
+RestartPreventExitStatus=2
+StateDirectory=imd
+StateDirectoryMode=0750
+UMask=0027
+# Only needed for passive_arp=true (raw packet capture); harmless otherwise.
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK AF_PACKET AF_UNIX
+MemoryMax=160M
+
+[Install]
+WantedBy=multi-user.target

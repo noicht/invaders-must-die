@@ -1,0 +1,25 @@
+# Copy to /etc/imd/config.toml (or ./imd.toml) and adjust.
+
+[network]
+interface = "wlan0"            # wireless interface to watch
+poll_interval_seconds = 30     # >= 5
+absent_after_seconds = 900     # >= poll interval
+passive_arp = false            # listen to ARP broadcasts (needs the [passive] extra + CAP_NET_RAW)
+resolve_hostnames = true       # reverse DNS through the system resolver
+# oui_file = "/usr/share/ieee-data/oui.txt"
+
+[learning]
+window_minutes = 15            # 0 disables learning mode
+
+[storage]
+database = "/var/lib/imd/imd.sqlite3"   # SQLite file; relative paths resolve against this file's dir
+
+[telegram]
+bot_token = ""                          # from @BotFather; or use IMD_TELEGRAM_BOT_TOKEN
+chat_id = ""                            # from getUpdates; string or integer; or IMD_TELEGRAM_CHAT_ID
+
+[notify]
+events = ["new_device"]        # any of: new_device, device_returned, device_absent
+
+[logging]
+level = "INFO"                 # DEBUG, INFO, WARNING, ERROR or CRITICAL
